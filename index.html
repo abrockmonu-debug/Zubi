@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Silly Dice Game</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+        }
+        canvas {
+            border: 2px solid #333;
+            background-color: #fff;
+            margin-top: 20px;
+        }
+        button {
+            font-size: 1.2em;
+            padding: 10px 20px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        h1 {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Silly Dice Game</h1>
+    <canvas id="gameCanvas" width="400" height="200"></canvas>
+    <button onclick="rollDice()">Roll the Dice!</button>
+    <p id="result"></p>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const resultText = document.getElementById('result');
+
+        const outcomes = [
+            "1: 'Eat the broccoli like a dinosaur!'",
+            "2: 'Give the cookie a big hug!'",
+            "3: 'Throw the potato in the bin!'",
+            "4: 'Sing a silly song to the apple!'",
+            "5: 'Clean up all the crumbs!'",
+            "6: 'Dance with the banana!'"
+        ];
+
+        function drawDice(number) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#eee';
+            ctx.fillRect(150, 50, 100, 100);
+            ctx.strokeStyle = '#333';
+            ctx.strokeRect(150, 50, 100, 100);
+
+            ctx.font = '70px Arial';
+            ctx.fillStyle = '#000';
+            ctx.fillText(number, 185, 125);
+        }
+
+        function rollDice() {
+            const randomNumber = Math.floor(Math.random() * 6) + 1;
+            drawDice(randomNumber);
+            resultText.textContent = outcomes[randomNumber - 1];
+        }
+
+        // Initial draw
+        drawDice('?');
+        resultText.textContent = "Click 'Roll the Dice!' to start.";
+
+    </script>
+
+</body>
+</html>
